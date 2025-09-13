@@ -1,0 +1,37 @@
++----------+---------------+------+-----+---------+-------+
+| Field    | Type          | Null | Key | Default | Extra |
++----------+---------------+------+-----+---------+-------+
+| class_id | char(5)       | NO   | PRI | NULL    |       |
+| lecturer | char(5)       | NO   | MUL | NULL    |       |
+| lat      | decimal(10,7) | NO   |     | NULL    |       |
+| lon      | decimal(10,7) | NO   |     | NULL    |       |
++----------+---------------+------+-----+---------+-------+
+
+
++------------+-----------+---------------+----------+
+| first_name | last_name | reg           | attended |
++------------+-----------+---------------+----------+
+| Majidu     | Inusa     | BIS/22/SS/008 |        0 |
+| Magret     | Gondwe    | BIS/22/SS/010 |        0 |
+| Chisomo    | Phiri     | BIS/22/SS/011 |        0 |
+| Edison     | Nyasulu   | BIS/22/SS/019 |        0 |
+| Wathu      | Msukumwa  | BIT/22/EP/016 |        0 |
++------------+-----------+---------------+----------+
+
+UPDATE student
+SET reg = REPLACE(reg, '/', '-')
+WHERE reg LIKE '%/%';
+
+
+
+ALTER TABLE attendance 
+DROP CONSTRAINT attendance_ibfk_2;
+-- Recreate with ON UPDATE CASCADE
+
+
+ALTER TABLE attendance 
+ADD CONSTRAINT attendance_ibfk_2 
+FOREIGN KEY (student) 
+REFERENCES student(reg) 
+ON UPDATE CASCADE 
+ON DELETE RESTRICT;
